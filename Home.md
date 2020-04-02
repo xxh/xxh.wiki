@@ -8,7 +8,8 @@ Example for [xxh-shell-bash-zero 0.7.9](https://github.com/xxh/xxh-shell-bash-ze
 1. [There is `entrypoint.sh`](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/entrypoint.sh#L4) which will be [the start script when you `xxh myhost +s bash-zero`](https://github.com/xxh/xxh/blob/0.7.9/xxh_xxh/xxh.py#L962)
 2. The `entrypoint.sh` [run host bash using `bashrc` file](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/entrypoint.sh#L114)
 3. The `bashrc` file [finds the `pluginrc.sh` files in plugin directories](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/bashrc#L3) and ["source" it](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/bashrc#L29)
-4. As result you'll be login in bash shell with loaded plugins.
+4. [Example of `pluginrc.sh` for xxh-plugin-bash-vim](https://github.com/xxh/xxh-plugin-bash-vim/blob/master/pluginrc.sh)
+5. As result you'll be login in bash shell with loaded plugins.
 
 ## Users questions
 ### How it works?
