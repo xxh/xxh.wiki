@@ -1,7 +1,7 @@
 ### [▶️ Ask question ◀️](https://github.com/xxh/xxh/issues/75)
 
 ## Developers questions
-### Could you give me an source code example of xxh shell with xxh plugins support?
+### Could you give me a source code example of xxh shell with xxh plugins support?
 
 Example for [xxh-shell-bash-zero 0.7.9](https://github.com/xxh/xxh-shell-bash-zero/tree/0.7.9):
 
