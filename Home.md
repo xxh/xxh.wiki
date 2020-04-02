@@ -1,7 +1,6 @@
 Welcome to the xxh wiki!
 
-## Ask questions
-▶️  https://github.com/xxh/xxh/issues/75
+### [▶️ Ask question ◀️](https://github.com/xxh/xxh/issues/75)
 
 ## Q&A
 ### How it works?
