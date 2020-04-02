@@ -1,6 +1,16 @@
 ### [▶️ Ask question ◀️](https://github.com/xxh/xxh/issues/75)
 
+## Developers questions
+### Could you give me an source code example of xxh shell with xxh plugins support?
 
+Example for [xxh-shell-bash-zero 0.7.9](https://github.com/xxh/xxh-shell-bash-zero/tree/0.7.9):
+
+1. [There is `entrypoint.sh`](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/entrypoint.sh#L4) which will be [the start script when you `xxh myhost +s bash-zero`](https://github.com/xxh/xxh/blob/0.7.9/xxh_xxh/xxh.py#L962)
+2. The `entrypoint.sh` [run host bash using `bashrc` file](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/entrypoint.sh#L114)
+3. The `bashrc` file [finds the `pluginrc.sh` files in plugin directories](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/bashrc#L3) and ["source" it](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/bashrc#L29)
+4. As result you'll be login in bash shell with loaded plugins.
+
+## Users questions
 ### How it works?
 
 When you run `xxh myhost` command xxh download portable shell and store locally to future use. Then if it needed xxh upload the portable shell, init scripts and plugins to the host. Finally xxh make ssh connection to the host and run portable shell without any system installs, root access and affection on the target host.
@@ -23,15 +33,6 @@ directories to user home and any tools you use during ssh and xxh will have the 
 When you run `source xxh.**** myhost` the script get the environment variables and 
 bring it to the xxh session. For example if you are in Oh My Zsh with `agnoster` theme with `(git docker ubuntu)` 
 plugins then command `xxh +I xxh-plugin-zsh-ohmyzsh && source xxh.zsh myhost` brings you to `myhost` with appropriate theme and plugins.
-
-### Could you give me an source code example of xxh shell with xxh plugins support?
-
-Example for [xxh-shell-bash-zero 0.7.9](https://github.com/xxh/xxh-shell-bash-zero/tree/0.7.9):
-
-1. [There is `entrypoint.sh`](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/entrypoint.sh#L4) which will be [the start script when you `xxh myhost +s bash-zero`](https://github.com/xxh/xxh/blob/0.7.9/xxh_xxh/xxh.py#L962)
-2. The `entrypoint.sh` [run host bash using `bashrc` file](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/entrypoint.sh#L114)
-3. The `bashrc` file [finds the `pluginrc.sh` files in plugin directories](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/bashrc#L3) and ["source" it](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/bashrc#L29)
-4. As result you'll be login in bash shell with loaded plugins.
 
 ### What about speed?
 
