@@ -30,7 +30,7 @@ If you haven't the host where you can test use [xxh-dev docker containers](https
 
 ### How to change `pluginrc` run order to run some plugin before others?
 
-If xxh-shell support `pluginrc.*` sorting ([zsh example](https://github.com/xxh/xxh-shell-zsh/commit/b1e2e7fbb958e95ac21e9bd53c958a25154044cc)) add the prefix with number to the `pluginrc.*` file. For example `090-pluginrc.zsh` will be called before `pluginrc.zsh` but after `010-pluginrc.zsh`. Don't forget make appropriate changes in plugin's `build.sh`.
+If xxh-shell support `pluginrc.*` sorting ([zsh example](https://github.com/xxh/xxh-shell-zsh/blob/b1e2e7fbb958e95ac21e9bd53c958a25154044cc/zshrc#L8)) add the prefix with number to the `pluginrc.*` file. For example `090-pluginrc.zsh` will be called before `pluginrc.zsh` but after `010-pluginrc.zsh`. Don't forget make appropriate changes in plugin's `build.sh`.
 
 ## Users questions
 ### How it works?
