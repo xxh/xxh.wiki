@@ -1,4 +1,8 @@
-### [▶️ Ask question ◀️](https://github.com/xxh/xxh/issues/75)
+## Questions
+* [Developers questions](#developers-questions)
+* [Users questions](#users-questions)
+* [▶️ Ask question](https://github.com/xxh/xxh/issues/75)
+
 
 ## Developers questions
 ### Could you give me a source code example of xxh shell with xxh plugins support?
