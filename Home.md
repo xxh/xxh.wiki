@@ -1,3 +1,40 @@
 Welcome to the xxh wiki!
 
-Ask questions: https://github.com/xxh/xxh/issues/75
+## Ask questions
+▶️  https://github.com/xxh/xxh/issues/75
+
+## Q&A
+### How it works?
+
+When you run `xxh myhost` command xxh download portable shell and store locally to future use. Then if it needed xxh upload the portable shell, init scripts and plugins to the host. Finally xxh make ssh connection to the host and run portable shell without any system installs, root access and affection on the target host.
+
+### How to set `/home/user` as home instead of `/home/user/.xxh`? 
+
+Add `+hhh '~'` argument to the command or to `config.xxhc`. 
+
+By default xxh uses hermetic environment where `$HOME` is `/home/user/.xxh`. When you add `+hhh '~'` argument 
+you set `$HOME` to your orinary user home directory. Note that [XDG](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html) 
+directories are still in `/home/user/.xxh`. This is semihermetic because any tools you use during xxh session 
+that aren't support XDG can write to your home directory. 
+
+Finally when you don't need hermetization and you want to use xxh like ssh just add two arguments:  `+hhh '~' +hhx '~'`.
+By this way you set the [XDG](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html) 
+directories to user home and any tools you use during ssh and xxh will have the same data, configs and cache. 
+
+### What is seamless mode?
+
+When you run `source xxh.**** myhost` the script get the environment variables and 
+bring it to the xxh session. For example if you are in Oh My Zsh with `agnoster` theme with `(git docker ubuntu)` 
+plugins then command `xxh +I xxh-plugin-zsh-ohmyzsh && source xxh.zsh myhost` brings you to `myhost` with appropriate theme and plugins.
+
+### What about speed?
+
+The first connection takes time for downloading, building and uploading portable shell. It depends on portable shell size and channel speed. But when xxh is installed on the host and you do just `xxh myhost` then it works as ordinary ssh connection speed plus speed of initializing the shell you used. You could monitor all process using `+vv` argument.
+
+### What if my `host_internal` can be reached only from my `host_external`?
+ 
+Add `ProxyCommand` or `ProxyJump` to your ssh config [as described](https://superuser.com/questions/96489/an-ssh-tunnel-via-multiple-hops#answer-170592) and then do ordinary `xxh host_internal`.
+
+### What is xxh plugin? 
+
+It is the set of scripts which will be run on the host when you go using xxh. It could be shell settings, aliases, environment variables, frameworks, extensions, color themes and everything you need. You can find the links to plugins on [xxh-shells repos](https://github.com/search?q=xxh%2Fxxh-shell&type=Repositories). Feel free to fork it.
