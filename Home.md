@@ -11,6 +11,18 @@ Example for [xxh-shell-bash-zero 0.7.9](https://github.com/xxh/xxh-shell-bash-ze
 4. [Example of `pluginrc.sh` for xxh-plugin-bash-vim](https://github.com/xxh/xxh-plugin-bash-vim/blob/master/pluginrc.sh)
 5. As result you'll be login in bash shell with loaded plugins.
 
+### What is the easiest way to debug shell and plugins?
+Clone the repos, modify and use `+RI` argument with `path` in xxh command:
+```
+mkdir /tmp/xxh-dev && cd /tmp/xxh-dev
+git clone https://github.com/xxh/xxh-shell-bash-zero
+git clone https://github.com/xxh/xxh-plugin-bash-vim
+# Modify files in /tmp/xxh-dev and connect with reinstall from path before connect:
+xxh myhost +s bash-zero +RI xxh-shell-bash-zero+path+/tmp/xxh-dev/xxh-shell-bash-zero +RI xxh-plugin-bash-vim+path+/tmp/xxh-dev/xxh-plugin-bash-vim
+```
+Don't forget about verbose mode: `+v` and `+vv` arguments.
+
+If you haven't the host where you can test use [xxh-dev docker containers](https://github.com/xxh/xxh-dev).
 ## Users questions
 ### How it works?
 
