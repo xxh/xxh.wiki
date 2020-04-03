@@ -67,3 +67,18 @@ Add `ProxyCommand` or `ProxyJump` to your ssh config [as described](https://supe
 ### What is xxh plugin? 
 
 It is the set of scripts which will be run on the host when you go using xxh. It could be shell settings, aliases, environment variables, frameworks, extensions, color themes and everything you need. You can find the links to plugins on [xxh-shells repos](https://github.com/search?q=xxh%2Fxxh-shell&type=Repositories). Feel free to fork it.
+
+### How to add environment variables list?
+Using arguments:
+```
+xxh myhist +e VAR_A=1 +e VAR_B=2 +e VAR_C=3
+```
+Using `~/.config/xxh/config.xxhc`:
+```yaml
+hosts:
+  myhost:
+    +e:
+      - VAR_A=1
+      - VAR_B=2
+      - VAR_C=3
+```
