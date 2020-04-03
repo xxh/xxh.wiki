@@ -71,7 +71,7 @@ It is the set of scripts which will be run on the host when you go using xxh. It
 ### How to add environment variables list?
 Using arguments:
 ```
-xxh myhist +e VAR_A=1 +e VAR_B=2 +e VAR_C=3
+xxh myhost +e VAR_A=1 +e VAR_B=2 +e VAR_C=3
 ```
 Using `~/.config/xxh/config.xxhc`:
 ```yaml
