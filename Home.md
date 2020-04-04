@@ -2,8 +2,18 @@ In this article you can find the users and developers questions and answers. [â–
 
 ## Start
 ### How it works?
-
+#### Simple answer
 When you run `xxh myhost` command xxh download portable shell and store locally to future use. Then if it needed xxh upload the portable shell, init scripts and plugins to the host. Finally xxh make ssh connection to the host and run portable shell without any system installs, root access and affection on the target host.
+
+#### Detailed workflow with code
+Example for [xxh-shell-bash-zero 0.7.9](https://github.com/xxh/xxh-shell-bash-zero/tree/0.7.9):
+
+1. [There is `entrypoint.sh`](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/entrypoint.sh#L4) which will be [the start script when you `xxh myhost +s bash-zero`](https://github.com/xxh/xxh/blob/0.7.9/xxh_xxh/xxh.py#L962)
+2. The `entrypoint.sh` [load xxh prerun plugins written on bash](https://github.com/xxh/xxh-shell-bash-zero/blob/f0943387a8dd66cb8a5a7e1d1438f619de03928d/entrypoint.sh#L114-L122)
+3. Then `entrypoint.sh` [run xxh shell (host bash) using `bashrc` file](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/entrypoint.sh#L114)
+4. The `bashrc` file [finds the `pluginrc.sh` files in plugin directories](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/bashrc#L3) and ["source" it](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/bashrc#L29)
+5. [Example of `pluginrc.sh` for xxh-plugin-bash-vim](https://github.com/xxh/xxh-plugin-bash-vim/blob/master/pluginrc.sh)
+6. As result you'll be login in bash shell with loaded plugins.
 
 ### How to set `/home/user` as home instead of `/home/user/.xxh`? 
 
@@ -88,15 +98,6 @@ Prerun plugin is a bash script which will be run on entrypoint stage immediately
 If xxh-shell support `pluginrc.*` sorting ([zsh example](https://github.com/xxh/xxh-shell-zsh/blob/b1e2e7fbb958e95ac21e9bd53c958a25154044cc/zshrc#L8)) add the prefix with number to the `pluginrc.*` file. For example `090-pluginrc.zsh` will be called before `pluginrc.zsh` but after `010-pluginrc.zsh`. Don't forget make appropriate changes in plugin's `build.sh`.
 
 ## Development and contribution
-### Could you give me a source code example of xxh shell with xxh plugins support?
-
-Example for [xxh-shell-bash-zero 0.7.9](https://github.com/xxh/xxh-shell-bash-zero/tree/0.7.9):
-
-1. [There is `entrypoint.sh`](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/entrypoint.sh#L4) which will be [the start script when you `xxh myhost +s bash-zero`](https://github.com/xxh/xxh/blob/0.7.9/xxh_xxh/xxh.py#L962)
-2. The `entrypoint.sh` [run host bash using `bashrc` file](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/entrypoint.sh#L114)
-3. The `bashrc` file [finds the `pluginrc.sh` files in plugin directories](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/bashrc#L3) and ["source" it](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/bashrc#L29)
-4. [Example of `pluginrc.sh` for xxh-plugin-bash-vim](https://github.com/xxh/xxh-plugin-bash-vim/blob/master/pluginrc.sh)
-5. As result you'll be login in bash shell with loaded plugins.
 
 ### What is the easiest way to debug shell and plugins?
 Clone the repos, modify and use `+RI` argument with `path` in xxh command:
