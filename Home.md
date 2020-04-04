@@ -32,7 +32,7 @@ If you haven't the host where you can test use [xxh-dev docker containers](https
 
 If xxh-shell support `pluginrc.*` sorting ([zsh example](https://github.com/xxh/xxh-shell-zsh/blob/b1e2e7fbb958e95ac21e9bd53c958a25154044cc/zshrc#L8)) add the prefix with number to the `pluginrc.*` file. For example `090-pluginrc.zsh` will be called before `pluginrc.zsh` but after `010-pluginrc.zsh`. Don't forget make appropriate changes in plugin's `build.sh`.
 
-### What is prerun plugin?
+### What is xxh prerun plugin?
 Prerun plugin is a bash script which will be run on entrypoint stage immediately before shell running. It can help to bring some config files before running shell. First prerun plugin was created for Midnight Commander - [xxh-plugin-prerun-mc](https://github.com/xxh/xxh-plugin-prerun-mc). It creates presetted `~/.config/mc/ini` file if it is not exists.
 
 ## Users questions
