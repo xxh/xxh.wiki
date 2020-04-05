@@ -1,21 +1,21 @@
 - [Start](#start)
-  * [How it works?](#how-it-works-)
+  * [How it works?](#how-it-works)
     + [Simple answer](#simple-answer)
     + [Detailed workflow with code](#detailed-workflow-with-code)
-  * [How to set `/home/user` as home instead of `/home/user/.xxh`?](#how-to-set---home-user--as-home-instead-of---home-user-xxh--)
-  * [What about speed?](#what-about-speed-)
-  * [What is seamless mode?](#what-is-seamless-mode-)
+  * [How to set `/home/user` as home instead of `/home/user/.xxh`?](#how-to-set---home-user--as-home-instead-of---home-user-xxh)
+  * [What about speed?](#what-about-speed)
+  * [What is seamless mode?](#what-is-seamless-mode)
 - [Packages for xxh](#packages-for-xxh)
-  * [How I can install xxh packages (shells or plugins)?](#how-i-can-install-xxh-packages--shells-or-plugins--)
-  * [What is xxh plugin?](#what-is-xxh-plugin-)
-  * [What is xxh prerun plugin?](#what-is-xxh-prerun-plugin-)
-  * [How to change `pluginrc` run order to run some plugin before others?](#how-to-change--pluginrc--run-order-to-run-some-plugin-before-others-)
+  * [How I can install xxh packages (shells or plugins)?](#how-i-can-install-xxh-packages--shells-or-plugins)
+  * [What is xxh plugin?](#what-is-xxh-plugin)
+  * [What is xxh prerun plugin?](#what-is-xxh-prerun-plugin)
+  * [How to change `pluginrc` run order to run some plugin before others?](#how-to-change--pluginrc--run-order-to-run-some-plugin-before-others)
 - [Advanced questions](#advanced-questions)
-  * [What if my `host_internal` can be reached only from my `host_external`?](#what-if-my--host-internal--can-be-reached-only-from-my--host-external--)
-  * [How to add environment variables list?](#how-to-add-environment-variables-list-)
+  * [What if my `host_internal` can be reached only from my `host_external`?](#what-if-my--host-internal--can-be-reached-only-from-my--host-external)
+  * [How to add environment variables list?](#how-to-add-environment-variables-list)
 - [Development and contribution](#development-and-contribution)
-  * [What is the easiest way to debug shell and plugins?](#what-is-the-easiest-way-to-debug-shell-and-plugins-)
-- [I have a new question!](#i-have-a-new-question-)
+  * [What is the easiest way to debug shell and plugins?](#what-is-the-easiest-way-to-debug-shell-and-plugins)
+- [I have a new question!](#i-have-a-new-question)
 
 ## Start
 ### How it works?
@@ -89,7 +89,7 @@ xxh +I xxh-shell-example+path+/home/user/my-xxh-dev/xxh-shell-example
 It is the set of scripts which will be run on the host when you go using xxh. It could be shell settings, aliases, environment variables, frameworks, extensions, color themes and everything you need. You can find the links to plugins on [xxh-shells repos](https://github.com/search?q=xxh%2Fxxh-shell&type=Repositories). Feel free to fork it.
 
 ### What is xxh prerun plugin?
-Prerun plugin is a bash script which will be run on entrypoint stage immediately before shell running. It can help to bring some config files before running shell. First prerun plugin was created for Midnight Commander - [xxh-plugin-prerun-mc](https://github.com/xxh/xxh-plugin-prerun-mc). It creates presetted `~/.config/mc/ini` file if it is not exists.
+Prerun plugin is a `pluginrc_prerun.sh` bash script. It could be created as separate `xxh-plugin-prerun-<plugin>` or be a part of `xxh-plugin-<shell>-<plugin>`. Prerun plugin script will be load on entrypoint stage before shell running. It can help to bring some config files before running shell and shell plugins. First prerun plugin was created for Midnight Commander - [xxh-plugin-prerun-mc](https://github.com/xxh/xxh-plugin-prerun-mc). It creates presetted `~/.config/mc/ini` file if it is not exists.
 
 ### How to change `pluginrc` run order to run some plugin before others?
 
