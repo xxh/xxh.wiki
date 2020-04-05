@@ -6,15 +6,15 @@ In this article you can find the users and developers questions and answers. [â–
 When you run `xxh myhost` command xxh download portable shell and store locally to future use. Then if it needed xxh upload the portable shell, init scripts and plugins to the host. Finally xxh make ssh connection to the host and run portable shell without any system installs, root access and affection on the target host.
 
 #### Detailed workflow with code
-Example for [xxh-shell-bash-zero 0.7.9](https://github.com/xxh/xxh-shell-bash-zero/tree/0.7.9):
+When you run `xxh myhost +s zsh`:
 
-1. When you run `xxh myhost +s bash-zero` xxh download https://github.com/xxh/xxh-shell-bash-zero to the `~/.xxh/shells/xxh-shell-bash-zero` directory (by default) and build it.
-2. Then xxh upload the xxh-shell `build` directory to `myhost`.
-3. In the xxh-shell build directory [there is `entrypoint.sh`](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/entrypoint.sh#L4) which will be [the start script](https://github.com/xxh/xxh/blob/0.7.9/xxh_xxh/xxh.py#L962).
-4. The `entrypoint.sh` [load xxh prerun plugins written on bash](https://github.com/xxh/xxh-shell-bash-zero/blob/f0943387a8dd66cb8a5a7e1d1438f619de03928d/entrypoint.sh#L114-L122).
-5. Then `entrypoint.sh` run xxh shell (host bash in this case) [using `bashrc` file as initialization script](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/entrypoint.sh#L114).
-6. The `bashrc` file [loads the plugins](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/bashrc#L3) and ["source" it](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/bashrc#L29).
-8. As result you'll be on the host in bash shell with loaded plugins.
+1. The repo https://github.com/xxh/xxh-shell-zsh will be cloned to `~/.xxh/shells/xxh-shell-zsh` directory and build the portable zsh shell in the `~/.xxh/shells/xxh-shell-zsh/build` directory. Then xxh upload the `build` directory to `myhost:~/.xxh`.
+2. In the `build` directory [there is `entrypoint.sh`](https://github.com/xxh/xxh-shell-zsh/blob/def291e8258415477370af17556197e763546579/entrypoint.sh#L1) which is [the start script for xxh shell](https://github.com/xxh/xxh/blob/0.7.9/xxh_xxh/xxh.py#L962).
+4. The `entrypoint.sh` [load xxh prerun plugins written on bash](https://github.com/xxh/xxh-shell-zsh/blob/def291e8258415477370af17556197e763546579/entrypoint.sh#L125-L133). Prerun plugins common used to load configs for third party tools and indifferent to the xxh shell. It's the cause their are written on bash.
+5. Then `entrypoint.sh` run xxh shell (zsh in this case) [using `zshrc` file as initialization script](https://github.com/xxh/xxh-shell-zsh/blob/b1e2e7fbb958e95ac21e9bd53c958a25154044cc/zshrc#L1).
+6. The `zshrc` script [loads the xxh plugins for zsh](https://github.com/xxh/xxh-shell-zsh/blob/b1e2e7fbb958e95ac21e9bd53c958a25154044cc/zshrc#L8-L36).
+7. By default `$HOME` will be `~/.xxh` directory to follow the hermetic idea and encourage the tools save the configs and cache in this directory. 
+8. As result you'll be on the host in Zsh shell with loaded plugins without root access, installations and affection on the host.
 
 ### How to set `/home/user` as home instead of `/home/user/.xxh`? 
 
