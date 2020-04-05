@@ -1,4 +1,20 @@
-In this article you can find the users and developers questions and answers. [▶️ Ask question](https://github.com/xxh/xxh/issues/75)
+- [Start](#start)
+  * [How it works?](#how-it-works-)
+    + [Simple answer](#simple-answer)
+    + [Detailed workflow with code](#detailed-workflow-with-code)
+  * [How to set `/home/user` as home instead of `/home/user/.xxh`?](#how-to-set---home-user--as-home-instead-of---home-user-xxh--)
+  * [What about speed?](#what-about-speed-)
+  * [What is seamless mode?](#what-is-seamless-mode-)
+  * [What if my `host_internal` can be reached only from my `host_external`?](#what-if-my--host-internal--can-be-reached-only-from-my--host-external--)
+  * [How to add environment variables list?](#how-to-add-environment-variables-list-)
+- [Packages for xxh](#packages-for-xxh)
+  * [How I can install xxh packages (shells or plugins)?](#how-i-can-install-xxh-packages--shells-or-plugins--)
+  * [What is xxh plugin?](#what-is-xxh-plugin-)
+  * [What is xxh prerun plugin?](#what-is-xxh-prerun-plugin-)
+  * [How to change `pluginrc` run order to run some plugin before others?](#how-to-change--pluginrc--run-order-to-run-some-plugin-before-others-)
+- [Development and contribution](#development-and-contribution)
+  * [What is the easiest way to debug shell and plugins?](#what-is-the-easiest-way-to-debug-shell-and-plugins-)
+- [I have a new question!](#i-have-a-new-question-)
 
 ## Start
 ### How it works?
@@ -116,3 +132,6 @@ If you haven't the host where you can test use [xxh-dev docker containers](https
 ### What if I've found [easter egg](https://en.wikipedia.org/wiki/Easter_egg_(media)) in the code?
 
 You're lucky! :)
+
+## I have a new question!
+[Ask it here](https://github.com/xxh/xxh/issues/75)
