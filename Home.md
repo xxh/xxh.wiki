@@ -5,13 +5,14 @@
   * [How to set `/home/user` as home instead of `/home/user/.xxh`?](#how-to-set---home-user--as-home-instead-of---home-user-xxh--)
   * [What about speed?](#what-about-speed-)
   * [What is seamless mode?](#what-is-seamless-mode-)
-  * [What if my `host_internal` can be reached only from my `host_external`?](#what-if-my--host-internal--can-be-reached-only-from-my--host-external--)
-  * [How to add environment variables list?](#how-to-add-environment-variables-list-)
 - [Packages for xxh](#packages-for-xxh)
   * [How I can install xxh packages (shells or plugins)?](#how-i-can-install-xxh-packages--shells-or-plugins--)
   * [What is xxh plugin?](#what-is-xxh-plugin-)
   * [What is xxh prerun plugin?](#what-is-xxh-prerun-plugin-)
   * [How to change `pluginrc` run order to run some plugin before others?](#how-to-change--pluginrc--run-order-to-run-some-plugin-before-others-)
+- [Advanced questions](#advanced-questions)
+  * [What if my `host_internal` can be reached only from my `host_external`?](#what-if-my--host-internal--can-be-reached-only-from-my--host-external--)
+  * [How to add environment variables list?](#how-to-add-environment-variables-list-)
 - [Development and contribution](#development-and-contribution)
   * [What is the easiest way to debug shell and plugins?](#what-is-the-easiest-way-to-debug-shell-and-plugins-)
 - [I have a new question!](#i-have-a-new-question-)
@@ -59,26 +60,6 @@ Watch [seamless mode demo for zsh](https://asciinema.org/a/rCiT9hXQ5IdwqOwg6rify
 
 To use [seamless mode](https://github.com/xxh/xxh/wiki#what-is-seamless-mode) on xxh AppImage run `mv xxh.AppImage xxh && ./xxh ++extract-sourcing-files` to extract `xxh.*sh` files to the current directory then run `source xxh.zsh myhost` command for seamless connecting.
 
-### What if my `host_internal` can be reached only from my `host_external`?
- 
-Add `ProxyCommand` or `ProxyJump` to your ssh config [as described](https://superuser.com/questions/96489/an-ssh-tunnel-via-multiple-hops#answer-170592) and then do ordinary `xxh host_internal`.
-
-### How to add environment variables list?
-
-Using arguments:
-```
-xxh myhost +e VAR_A=1 +e VAR_B=2 +e VAR_C=3
-```
-Using `~/.config/xxh/config.xxhc`:
-```yaml
-hosts:
-  myhost:
-    +e:
-      - VAR_A=1
-      - VAR_B=2
-      - VAR_C=3
-```
-
 ## Packages for xxh
 ### How I can install xxh packages (shells or plugins)?
 
@@ -113,6 +94,27 @@ Prerun plugin is a bash script which will be run on entrypoint stage immediately
 ### How to change `pluginrc` run order to run some plugin before others?
 
 If xxh-shell support `pluginrc.*` sorting ([zsh example](https://github.com/xxh/xxh-shell-zsh/blob/b1e2e7fbb958e95ac21e9bd53c958a25154044cc/zshrc#L8)) add the prefix with number to the `pluginrc.*` file. For example `090-pluginrc.zsh` will be called before `pluginrc.zsh` but after `010-pluginrc.zsh`. Don't forget make appropriate changes in plugin's `build.sh`.
+
+## Advanced questions
+### What if my `host_internal` can be reached only from my `host_external`?
+ 
+Add `ProxyCommand` or `ProxyJump` to your ssh config [as described](https://superuser.com/questions/96489/an-ssh-tunnel-via-multiple-hops#answer-170592) and then do ordinary `xxh host_internal`.
+
+### How to add environment variables list?
+
+Using arguments:
+```
+xxh myhost +e VAR_A=1 +e VAR_B=2 +e VAR_C=3
+```
+Using `~/.config/xxh/config.xxhc`:
+```yaml
+hosts:
+  myhost:
+    +e:
+      - VAR_A=1
+      - VAR_B=2
+      - VAR_C=3
+```
 
 ## Development and contribution
 
