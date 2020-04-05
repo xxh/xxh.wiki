@@ -10,7 +10,7 @@ When you run `xxh myhost +s zsh`:
 
 1. The repo https://github.com/xxh/xxh-shell-zsh will be cloned to `~/.xxh/shells/xxh-shell-zsh` directory and the portable zsh shell will be built in the `~/.xxh/shells/xxh-shell-zsh/build` directory. Then xxh upload the `build` directory to `myhost:~/.xxh`.
 2. In the `build` directory [there is `entrypoint.sh`](https://github.com/xxh/xxh-shell-zsh/blob/def291e8258415477370af17556197e763546579/entrypoint.sh#L1) which is [the start script for xxh shell](https://github.com/xxh/xxh/blob/0.7.9/xxh_xxh/xxh.py#L962).
-4. The `entrypoint.sh` [load xxh prerun plugins written on bash](https://github.com/xxh/xxh-shell-zsh/blob/def291e8258415477370af17556197e763546579/entrypoint.sh#L125-L133). Prerun plugins common used to load configs for third party tools and indifferent to the xxh shell. It's the cause their are written on bash.
+4. The `entrypoint.sh` [load xxh prerun plugins written on bash](https://github.com/xxh/xxh-shell-zsh/blob/def291e8258415477370af17556197e763546579/entrypoint.sh#L125-L133). Prerun plugins common used to load configs for third party tools and indifferent to the xxh shell.
 5. Then `entrypoint.sh` run xxh shell (zsh in this case) [using `zshrc` file as initialization script](https://github.com/xxh/xxh-shell-zsh/blob/b1e2e7fbb958e95ac21e9bd53c958a25154044cc/zshrc#L1).
 6. The `zshrc` script [loads the xxh plugins for zsh](https://github.com/xxh/xxh-shell-zsh/blob/b1e2e7fbb958e95ac21e9bd53c958a25154044cc/zshrc#L8-L36).
 7. By default `$HOME` will be `~/.xxh` directory to follow the hermetic idea and encourage the tools save the configs and cache in this directory. 
