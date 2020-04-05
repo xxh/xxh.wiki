@@ -96,6 +96,9 @@ Prerun plugin is a `pluginrc_prerun.sh` bash script. It could be created as sepa
 If xxh-shell support `pluginrc.*` sorting ([zsh example](https://github.com/xxh/xxh-shell-zsh/blob/b1e2e7fbb958e95ac21e9bd53c958a25154044cc/zshrc#L8)) add the prefix with number to the `pluginrc.*` or `pluginrc_prerun.sh` file. For example `090-pluginrc.zsh` will be called before `pluginrc.zsh` but after `010-pluginrc.zsh`. Don't forget make appropriate changes in plugin's `build.sh`.
 
 ## Advanced questions
+### How to use xxh after xxh to the host?
+Install [xxh-plugin-prerun-xxh](https://github.com/xxh/xxh-plugin-prerun-xxh) before connect.
+
 ### What if my `host_internal` can be reached only from my `host_external`?
  
 Add `ProxyCommand` or `ProxyJump` to your ssh config [as described](https://superuser.com/questions/96489/an-ssh-tunnel-via-multiple-hops#answer-170592) and then do ordinary `xxh host_internal`.
