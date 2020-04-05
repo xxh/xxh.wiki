@@ -8,12 +8,13 @@ When you run `xxh myhost` command xxh download portable shell and store locally 
 #### Detailed workflow with code
 Example for [xxh-shell-bash-zero 0.7.9](https://github.com/xxh/xxh-shell-bash-zero/tree/0.7.9):
 
-1. [There is `entrypoint.sh`](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/entrypoint.sh#L4) which will be [the start script when you `xxh myhost +s bash-zero`](https://github.com/xxh/xxh/blob/0.7.9/xxh_xxh/xxh.py#L962)
-2. The `entrypoint.sh` [load xxh prerun plugins written on bash](https://github.com/xxh/xxh-shell-bash-zero/blob/f0943387a8dd66cb8a5a7e1d1438f619de03928d/entrypoint.sh#L114-L122)
-3. Then `entrypoint.sh` [run xxh shell (host bash) using `bashrc` file](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/entrypoint.sh#L114)
-4. The `bashrc` file [finds the `pluginrc.sh` files in plugin directories](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/bashrc#L3) and ["source" it](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/bashrc#L29)
-5. [Example of `pluginrc.sh` for xxh-plugin-bash-vim](https://github.com/xxh/xxh-plugin-bash-vim/blob/master/pluginrc.sh)
-6. As result you'll be login in bash shell with loaded plugins.
+1. When you run `xxh myhost +s bash-zero` xxh download https://github.com/xxh/xxh-shell-bash-zero to the `~/.xxh/shells/xxh-shell-bash-zero` directory (by default) and build it.
+2. Then xxh upload the xxh-shell `build` directory to `myhost`.
+3. In the xxh-shell build directory [there is `entrypoint.sh`](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/entrypoint.sh#L4) which will be [the start script](https://github.com/xxh/xxh/blob/0.7.9/xxh_xxh/xxh.py#L962).
+4. The `entrypoint.sh` [load xxh prerun plugins written on bash](https://github.com/xxh/xxh-shell-bash-zero/blob/f0943387a8dd66cb8a5a7e1d1438f619de03928d/entrypoint.sh#L114-L122).
+5. Then `entrypoint.sh` run xxh shell (host bash in this case) [using `bashrc` file as initialization script](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/entrypoint.sh#L114).
+6. The `bashrc` file [loads the plugins](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/bashrc#L3) and ["source" it](https://github.com/xxh/xxh-shell-bash-zero/blob/0.7.9/bashrc#L29).
+8. As result you'll be on the host in bash shell with loaded plugins.
 
 ### How to set `/home/user` as home instead of `/home/user/.xxh`? 
 
