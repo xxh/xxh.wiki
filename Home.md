@@ -89,11 +89,11 @@ xxh +I xxh-shell-example+path+/home/user/my-xxh-dev/xxh-shell-example
 It is the set of scripts which will be run on the host when you go using xxh. It could be shell settings, aliases, environment variables, frameworks, extensions, color themes and everything you need. You can find the links to plugins on [xxh-shells repos](https://github.com/search?q=xxh%2Fxxh-shell&type=Repositories). Feel free to fork it.
 
 ### What is xxh prerun plugin?
-Prerun plugin is a `pluginrc_prerun.sh` bash script. It could be created as separate `xxh-plugin-prerun-<plugin>` or be a part of `xxh-plugin-<shell>-<plugin>`. Prerun plugin script will be load on entrypoint stage before shell running. It can help to bring some config files before running shell and shell plugins. First prerun plugin was created for Midnight Commander - [xxh-plugin-prerun-mc](https://github.com/xxh/xxh-plugin-prerun-mc). It creates presetted `~/.config/mc/ini` file if it is not exists.
+Prerun plugin is a `prerun.sh` bash script. It could be created as separate `xxh-plugin-prerun-<plugin>` or be a part of `xxh-plugin-<shell>-<plugin>`. Prerun plugin script will be load on entrypoint stage before shell running. It can help to bring some config files before running shell and shell plugins. First prerun plugin was created for Midnight Commander - [xxh-plugin-prerun-mc](https://github.com/xxh/xxh-plugin-prerun-mc). It creates presetted `~/.config/mc/ini` file if it is not exists.
 
 ### How to change `pluginrc` run order to run some plugin before others?
 
-If xxh-shell support `pluginrc.*` sorting ([zsh example](https://github.com/xxh/xxh-shell-zsh/blob/b1e2e7fbb958e95ac21e9bd53c958a25154044cc/zshrc#L8)) add the prefix with number to the `pluginrc.*` or `pluginrc_prerun.sh` file. For example `090-pluginrc.zsh` will be called before `pluginrc.zsh` but after `010-pluginrc.zsh`. Don't forget make appropriate changes in plugin's `build.sh`.
+If xxh-shell support `pluginrc.*` sorting ([zsh example](https://github.com/xxh/xxh-shell-zsh/blob/b1e2e7fbb958e95ac21e9bd53c958a25154044cc/zshrc#L8)) add the prefix with number to the `pluginrc.*` or `prerun.sh` file. For example `090-pluginrc.zsh` will be called before `pluginrc.zsh` but after `010-pluginrc.zsh`. Don't forget make appropriate changes in plugin's `build.sh`.
 
 ## Advanced questions
 ### How to use xxh after xxh to the host?
