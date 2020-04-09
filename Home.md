@@ -60,7 +60,7 @@ Watch [seamless mode demo for zsh](https://asciinema.org/a/rCiT9hXQ5IdwqOwg6rify
 
 To use [seamless mode](https://github.com/xxh/xxh/wiki#what-is-seamless-mode) on xxh AppImage run `mv xxh.AppImage xxh && ./xxh ++extract-sourcing-files` to extract `xxh.*sh` files to the current directory then run `source xxh.zsh myhost` command for seamless connecting.
 
-### Config file
+### What is config file?
 
 To reusing arguments there is `~/.config/xxh/config.xxhc` config file in [YAML](https://en.wikipedia.org/wiki/YAML) format. The path to the config could be modified by `+xc` argument.
 
