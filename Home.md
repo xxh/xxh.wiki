@@ -60,6 +60,36 @@ Watch [seamless mode demo for zsh](https://asciinema.org/a/rCiT9hXQ5IdwqOwg6rify
 
 To use [seamless mode](https://github.com/xxh/xxh/wiki#what-is-seamless-mode) on xxh AppImage run `mv xxh.AppImage xxh && ./xxh ++extract-sourcing-files` to extract `xxh.*sh` files to the current directory then run `source xxh.zsh myhost` command for seamless connecting.
 
+### Config file
+
+To reusing arguments there is `~/.config/xxh/config.xxhc` config file in [YAML](https://en.wikipedia.org/wiki/YAML) format. The path to the config could be modified by `+xc` argument.
+
+Example:
+```yaml
+hosts:
+  ".*":                       # for all hosts
+    +s: fish                    # use Fish shell
+
+  myhost:                     # settings for myhost
+    -p: 2222                    # set special port
+    +s: zsh                     # use zsh shell                         
+    +I:                         # install xxh packages (if not installed)
+      - xxh-shell-zsh             # install portable Zsh
+      - xxh-plugin-zsh-ohmyzsh    # install Oh My Zsh plugin for xxh
+    +e:                         # set simple environment variables
+      - ZSH_THEME="clean"         # set ohmyzsh theme
+      - MYENV="hello world"       # another environment variable
+    +hhh: "~"                   # set /home/user as home directory
+
+  "company-.*":               # for all hosts by regex pattern
+    +if:                        # don't asking about install
+    +s: xonsh-appimage          # use xonsh shell
+    +hh: /tmp/.xxh              # use special xxh home directory
+    +hhr:                       # remove host xxh home after disconnect
+    +I: xxh-plugin-prerun-mc    # midnight commander (mc) config as prerun xxh plugin
+```
+The arguments will be automatically added when you run `xxh myhost` or `xxh company-server1`. 
+
 ## Packages for xxh
 ### How I can install xxh packages (shells or plugins)?
 
@@ -96,6 +126,7 @@ Prerun plugin is a `prerun.sh` bash script. It could be created as separate `xxh
 If xxh-shell support `pluginrc.*` sorting ([zsh example](https://github.com/xxh/xxh-shell-zsh/blob/b1e2e7fbb958e95ac21e9bd53c958a25154044cc/zshrc#L8)) add the prefix with number to the `pluginrc.*` or `prerun.sh` file. For example `090-pluginrc.zsh` will be called before `pluginrc.zsh` but after `010-pluginrc.zsh`. Don't forget make appropriate changes in plugin's `build.sh`.
 
 ## Advanced questions
+
 ### How to use xxh after xxh to the host?
 Install [xxh-plugin-prerun-xxh](https://github.com/xxh/xxh-plugin-prerun-xxh) before connect.
 
