@@ -42,7 +42,7 @@ When you run `xxh myhost +s zsh`:
 Plugin for xxh is the set of scripts which will be run on the host when you go using xxh. It could be tools, shell settings, aliases, environment variables, frameworks, extensions, color themes and everything you need.
 
 There are shell and prerun plugins:
-* The prerun plugins are to enrich functionality of xxh session.Pinned prerun plugins: [sudo](https://github.com/xxh/xxh-plugin-prerun-sudo), [mc](https://github.com/xxh/xxh-plugin-prerun-mc), [docker](https://github.com/xxh/xxh-plugin-prerun-docker), [python](https://github.com/xxh/xxh-plugin-prerun-python), [vim](https://github.com/xxh/xxh-plugin-prerun-vim), [xxh](https://github.com/xxh/xxh-plugin-prerun-xxh). 
+* The prerun plugins are to enrich functionality of xxh session regardless the shell you use. Pinned prerun plugins: [sudo](https://github.com/xxh/xxh-plugin-prerun-sudo), [dotfiles](https://github.com/xxh/xxh-plugin-prerun-dotfiles), [docker](https://github.com/xxh/xxh-plugin-prerun-docker), [python](https://github.com/xxh/xxh-plugin-prerun-python), [xxh](https://github.com/xxh/xxh-plugin-prerun-xxh), [vim](https://github.com/xxh/xxh-plugin-prerun-vim), [mc](https://github.com/xxh/xxh-plugin-prerun-mc). 
 * The shell plugins are to enrich certain xxh shell functionality. For example [xxh-plugin-zsh-ohmyzsh](https://github.com/xxh/xxh-plugin-zsh-ohmyzsh) adds Oh My Zsh to [xxh-shell-zsh](https://github.com/xxh/xxh-shell-zsh).
 
 You can search xxh plugin [on Github](https://github.com/search?q=xxh%2Fxxh-plugin&type=Repositories). Feel free to fork it.
