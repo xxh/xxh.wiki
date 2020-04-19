@@ -1,4 +1,5 @@
 - [Welcome to xxh family](#welcome-to-xxh-family)
+  * [The ideas behind xxh](#the-ideas-behind-xxh)
   * [How it works](#how-it-works)
     + [Simple answer](#simple-answer)
     + [Detailed workflow with code](#detailed-workflow-with-code)
@@ -22,6 +23,26 @@
 
 
 ## Welcome to xxh family
+### The ideas behind xxh
+You stuffed command shell with aliases, tools and colors but you lose it all when using ssh. The mission of xxh is to bring your favorite shell wherever you go through the ssh without root access and system installations.
+
+To do it carefully and secure we have key ideas:
+
+**Portable**. Preparing portable shells and plugins occurs locally and then xxh uploads the result to host. 
+No installations or root access on the host required. The security and careful about environment on the host are behind it. 
+
+**Careful**. No blindfold copying config files from local to remote host. Following the privacy and repeatability 
+reasons the better way is to fork the xxh plugin or shell example and pack your config to it.
+
+**Hermetic**. If you delete `~/.xxh` directory from the remote host then xxh has never been on the host. By default your
+home is `.xxh` directory and you can [choose the hermetic level of your xxh session](https://github.com/xxh/xxh/wiki#how-to-set-homeuser-as-home-on-host).
+
+**Be open and fork-ready**. Every repo could be forked, customized and reused without waiting for package management system, 
+xxh releases or any third party. Currently supported five shells and the count could be grow by community.
+
+**Do more**. The xxh packages are not only about shells. Any type of tool or code could be behind entrypoint. 
+If you want to play Super Mario on the remote host just put it as entrypoint.
+
 ### How it works
 #### Simple answer
 When you run `xxh myhost` command xxh download portable shell and store locally to future use. Then if it needed xxh upload the portable shell, init scripts and plugins to the host. Finally xxh make ssh connection to the host and run portable shell without any system installs, root access and affection on the target host.
