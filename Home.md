@@ -1,24 +1,28 @@
-- [Start](#start)
-  * [How it works?](#how-it-works)
+- [Welcome to xxh family](#welcome-to-xxh-family)
+  * [How it works](#how-it-works)
     + [Simple answer](#simple-answer)
     + [Detailed workflow with code](#detailed-workflow-with-code)
-  * [How to set `/home/user` as home instead of `/home/user/.xxh`?](#how-to-set---home-user--as-home-instead-of---home-user-xxh)
-  * [What about speed?](#what-about-speed)
-  * [What is seamless mode?](#what-is-seamless-mode)
+  * [Plugins](#plugins)
+  * [Connection speed](#connection-speed)
+  * [Seamless mode](#seamless-mode)
+  * [Config file](#config-file)
 - [Packages for xxh](#packages-for-xxh)
-  * [How I can install xxh packages (shells or plugins)?](#how-i-can-install-xxh-packages--shells-or-plugins)
-  * [What is xxh plugin?](#what-is-xxh-plugin)
-  * [What is xxh prerun plugin?](#what-is-xxh-prerun-plugin)
-  * [How to change `pluginrc` run order to run some plugin before others?](#how-to-change--pluginrc--run-order-to-run-some-plugin-before-others)
-- [Advanced questions](#advanced-questions)
-  * [What if my `host_internal` can be reached only from my `host_external`?](#what-if-my--host-internal--can-be-reached-only-from-my--host-external)
-  * [How to add environment variables list?](#how-to-add-environment-variables-list)
+  * [Install shells and plugins](#install-shells-and-plugins)
+- [Advanced](#advanced)
+  * [How to set /home/user as home on host](#how-to-set-homeuser-as-home-on-host)
+  * [Using sudo](#using-sudo)
+  * [Using xxh in xxh session](#using-xxh-in-xxh-session)
+  * [Target host is behind another host](#target-host-is-behind-another-host)
+  * [Environment variables](#environment-variables)
 - [Development and contribution](#development-and-contribution)
-  * [What is the easiest way to debug shell and plugins?](#what-is-the-easiest-way-to-debug-shell-and-plugins)
-- [I have a new question!](#i-have-a-new-question)
+  * [The easiest way to debug shell and plugins](#the-easiest-way-to-debug-shell-and-plugins)
+  * [Prerun plugins](#prerun-plugins)
+  * [Change plugin run order](#change-plugin-run-order)
+- [New questions](#new-questions)
 
-## Start
-### How it works?
+
+## Welcome to xxh family
+### How it works
 #### Simple answer
 When you run `xxh myhost` command xxh download portable shell and store locally to future use. Then if it needed xxh upload the portable shell, init scripts and plugins to the host. Finally xxh make ssh connection to the host and run portable shell without any system installs, root access and affection on the target host.
 
@@ -33,24 +37,21 @@ When you run `xxh myhost +s zsh`:
 7. By default `$HOME` will be `~/.xxh` directory to follow the hermetic idea and encourage the tools save the configs and cache in this directory. 
 8. As result you'll be on the host in Zsh shell with loaded plugins without root access, installations and affection on the host.
 
-### How to set `/home/user` as home instead of `/home/user/.xxh`? 
+### Plugins
 
-Add `+hhh '~'` argument to the command or to `config.xxhc`. 
+Plugin for xxh is the set of scripts which will be run on the host when you go using xxh. It could be tools, shell settings, aliases, environment variables, frameworks, extensions, color themes and everything you need.
 
-By default xxh uses hermetic environment where `$HOME` is `/home/user/.xxh`. When you add `+hhh '~'` argument 
-you set `$HOME` to your ordinary user home directory on host. Note that [XDG](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html) 
-directories are still in `/home/user/.xxh`. This is semihermetic because any tools you use during xxh session 
-that aren't support XDG can write to your home directory. 
+There are shell and prerun plugins:
+* The prerun plugins are to enrich functionality of xxh session.Pinned prerun plugins: [sudo](https://github.com/xxh/xxh-plugin-prerun-sudo), [mc](https://github.com/xxh/xxh-plugin-prerun-mc), [docker](https://github.com/xxh/xxh-plugin-prerun-docker), [python](https://github.com/xxh/xxh-plugin-prerun-python), [vim](https://github.com/xxh/xxh-plugin-prerun-vim), [xxh](https://github.com/xxh/xxh-plugin-prerun-xxh). 
+* The shell plugins are to enrich certain xxh shell functionality. For example [xxh-plugin-zsh-ohmyzsh](https://github.com/xxh/xxh-plugin-zsh-ohmyzsh) adds Oh My Zsh to [xxh-shell-zsh](https://github.com/xxh/xxh-shell-zsh).
 
-Finally when you don't need hermetization and you want to use xxh like ssh just add two arguments:  `+hhh '~' +hhx '~'`.
-By this way you set the [XDG](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html) 
-directories to user home and any tools you use during ssh and xxh will have the same data, configs and cache. 
+You can search xxh plugin [on Github](https://github.com/search?q=xxh%2Fxxh-plugin&type=Repositories). Feel free to fork it.
 
-### What about speed?
+### Connection speed
 
 The first connection takes time for downloading, building and uploading portable shell. It depends on portable shell size and channel speed. But when xxh is installed on the host and you do just `xxh myhost` then it works as ordinary ssh connection speed plus speed of initializing the shell you used. You could monitor all process using `+vv` argument.
 
-### What is seamless mode?
+### Seamless mode
 
 When you run `source xxh.**** myhost` the script get the environment variables and 
 bring it to the xxh session. For example if you are in Oh My Zsh with `agnoster` theme with `(git docker ubuntu)` 
@@ -60,7 +61,7 @@ Watch [seamless mode demo for zsh](https://asciinema.org/a/rCiT9hXQ5IdwqOwg6rify
 
 To use [seamless mode](https://github.com/xxh/xxh/wiki#what-is-seamless-mode) on xxh AppImage run `mv xxh.AppImage xxh && ./xxh ++extract-sourcing-files` to extract `xxh.*sh` files to the current directory then run `source xxh.zsh myhost` command for seamless connecting.
 
-### What is config file?
+### Config file
 
 To reusing arguments there is `~/.config/xxh/config.xxhc` config file in [YAML](https://en.wikipedia.org/wiki/YAML) format. The path to the config could be modified by `+xc` argument.
 
@@ -91,7 +92,7 @@ hosts:
 The arguments will be automatically added when you run `xxh myhost` or `xxh company-server1`. 
 
 ## Packages for xxh
-### How I can install xxh packages (shells or plugins)?
+### Install shells and plugins
 
 To install a package from https://github.com/xxh/:
 ```
@@ -114,27 +115,38 @@ To install from local path use `<shell name>+path+</absolute/path/to/xxh-shell-e
 xxh +I xxh-shell-example+path+/home/user/my-xxh-dev/xxh-shell-example
 ``` 
 
-### What is xxh plugin? 
+## Advanced
 
-It is the set of scripts which will be run on the host when you go using xxh. It could be shell settings, aliases, environment variables, frameworks, extensions, color themes and everything you need. You can find the links to plugins on [xxh-shells repos](https://github.com/search?q=xxh%2Fxxh-shell&type=Repositories). Feel free to fork it.
+### How to set /home/user as home on host
 
-### What is xxh prerun plugin?
-Prerun plugin is a `prerun.sh` bash script. It could be created as separate `xxh-plugin-prerun-<plugin>` or be a part of `xxh-plugin-<shell>-<plugin>`. Prerun plugin script will be load on entrypoint stage before shell running. It can help to bring some config files before running shell and shell plugins. First prerun plugin was created for Midnight Commander - [xxh-plugin-prerun-mc](https://github.com/xxh/xxh-plugin-prerun-mc). It creates presetted `~/.config/mc/ini` file if it is not exists.
+Add `+hhh '~'` argument to the command or to `config.xxhc`. 
 
-### How to change `pluginrc` run order to run some plugin before others?
+By default xxh uses hermetic environment where `$HOME` is `/home/user/.xxh`. When you add `+hhh '~'` argument 
+you set `$HOME` to your ordinary user home directory on host. Note that [XDG](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html) 
+directories are still in `/home/user/.xxh`. This is semihermetic because any tools you use during xxh session 
+that aren't support XDG can write to your home directory. 
 
-If xxh-shell support `pluginrc.*` sorting ([zsh example](https://github.com/xxh/xxh-shell-zsh/blob/b1e2e7fbb958e95ac21e9bd53c958a25154044cc/zshrc#L8)) add the prefix with number to the `pluginrc.*` or `prerun.sh` file. For example `090-pluginrc.zsh` will be called before `pluginrc.zsh` but after `010-pluginrc.zsh`. Don't forget make appropriate changes in plugin's `build.sh`.
+Finally when you don't need hermetization and you want to use xxh like ssh just add two arguments:  `+hhh '~' +hhx '~'`.
+By this way you set the [XDG](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html) 
+directories to user home and any tools you use during ssh and xxh will have the same data, configs and cache. 
 
-## Advanced questions
+### Using sudo
+The easiest way to run sudo with xxh environment is to install [xxh-plugin-prerun-sudo](https://github.com/xxh/xxh-plugin-prerun-sudo) and run `xxh-sudo`.
 
-### How to use xxh after xxh to the host?
+If you need more environment variables than xxh sudo has or you need different add it to xxh sudo or write sudo command manually:
+```bash
+xxh-sudo "MYENV=hello" bash -c 'echo $MYENV && whoami'
+sudo env "PATH=$PATH" "MYENV=hello" bash -c 'echo $MYENV && whoami'
+```
+
+### Using xxh in xxh session
 Install [xxh-plugin-prerun-xxh](https://github.com/xxh/xxh-plugin-prerun-xxh) before connect.
 
-### What if my `host_internal` can be reached only from my `host_external`?
+### Target host is behind another host
  
 Add `ProxyCommand` or `ProxyJump` to your ssh config [as described](https://superuser.com/questions/96489/an-ssh-tunnel-via-multiple-hops#answer-170592) and then do ordinary `xxh host_internal`.
 
-### How to add environment variables list?
+### Environment variables
 
 Using arguments:
 ```
@@ -152,7 +164,7 @@ hosts:
 
 ## Development and contribution
 
-### What is the easiest way to debug shell and plugins?
+### The easiest way to debug shell and plugins
 Clone the repos, modify and use `+RI` argument with `path` in xxh command:
 ```
 mkdir /tmp/xxh-dev && cd /tmp/xxh-dev
@@ -165,9 +177,12 @@ Don't forget about verbose mode: `+v` and `+vv` arguments.
 
 If you haven't the host where you can test use [xxh-dev docker containers](https://github.com/xxh/xxh-dev).
 
-### What if I've found [easter egg](https://en.wikipedia.org/wiki/Easter_egg_(media)) in the code?
+### Prerun plugins
+Prerun plugin is a `prerun.sh` bash script. It could be created as separate `xxh-plugin-prerun-<plugin>` or be a part of `xxh-plugin-<shell>-<plugin>`. Prerun plugin script will be load on entrypoint stage before shell running. It can help to bring some config files before running shell and shell plugins. First prerun plugin was created for Midnight Commander - [xxh-plugin-prerun-mc](https://github.com/xxh/xxh-plugin-prerun-mc). It creates presetted `~/.config/mc/ini` file if it is not exists.
 
-You're lucky! :)
+### Change plugin run order
 
-## I have a new question!
+If xxh-shell support `pluginrc.*` sorting ([zsh example](https://github.com/xxh/xxh-shell-zsh/blob/b1e2e7fbb958e95ac21e9bd53c958a25154044cc/zshrc#L8)) add the prefix with number to the `pluginrc.*` or `prerun.sh` file. For example `090-pluginrc.zsh` will be called before `pluginrc.zsh` but after `010-pluginrc.zsh`. Don't forget make appropriate changes in plugin's `build.sh`.
+
+## New questions
 [Ask it here](https://github.com/xxh/xxh/issues/75)
