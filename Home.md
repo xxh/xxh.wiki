@@ -142,7 +142,7 @@ xxh +I xxh-shell-example+path+/home/user/my-xxh-dev/xxh-shell-example
 
 Add `+hhh '~'` argument to the command or to `config.xxhc`. 
 
-By default xxh uses hermetic environment where `$HOME` is `/home/user/.xxh`. When you add `+hhh '~'` argument 
+By default xxh uses [hermetic](#the-ideas-behind-xxh) environment where `$HOME` is `/home/user/.xxh`. When you add `+hhh '~'` argument 
 you set `$HOME` to your ordinary user home directory on host. Note that [XDG](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html) 
 directories are still in `/home/user/.xxh`. This is semihermetic because any tools you use during xxh session 
 that aren't support XDG can write to your home directory. 
@@ -150,6 +150,15 @@ that aren't support XDG can write to your home directory.
 Finally when you don't need hermetization and you want to use xxh like ssh just add two arguments:  `+hhh '~' +hhx '~'`.
 By this way you set the [XDG](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html) 
 directories to user home and any tools you use during ssh and xxh will have the same data, configs and cache. 
+
+The table shows the logic with the python packages location as example:
+
+| xxh command | pip packages home | user home |
+| ------- | ---------- | --------- |
+| `xxh myhost` | `/home/user/.xxh/.local` | `/home/user/.xxh` |
+| `xxh myhost +hhh '~'` | `/home/user/.xxh/.local` | `/home/user` | 
+| `xxh myhost +hhh '~' +hhx '~'` | `/home/user/.local` | `/home/user` |
+
 
 ### Using sudo
 The easiest way to run sudo with xxh environment is to install [xxh-plugin-prerun-sudo](https://github.com/xxh/xxh-plugin-prerun-sudo) and run `xxh-sudo`.
