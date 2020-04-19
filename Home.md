@@ -178,7 +178,7 @@ Don't forget about verbose mode: `+v` and `+vv` arguments.
 If you haven't the host where you can test use [xxh-dev docker containers](https://github.com/xxh/xxh-dev).
 
 ### Prerun plugins
-Prerun plugin is a `prerun.sh` bash script. It could be created as separate `xxh-plugin-prerun-<plugin>` or be a part of `xxh-plugin-<shell>-<plugin>`. Prerun plugin script will be load on entrypoint stage before shell running. It can help to bring some config files before running shell and shell plugins. First prerun plugin was created for Midnight Commander - [xxh-plugin-prerun-mc](https://github.com/xxh/xxh-plugin-prerun-mc). It creates presetted `~/.config/mc/ini` file if it is not exists.
+Prerun plugin is a `prerun.sh` bash script. It could be created as separate `xxh-plugin-prerun-<plugin>` or be a part of `xxh-plugin-<shell>-<plugin>`. Prerun plugin script will be load on entrypoint stage before shell running. To understand how it works try to review the pinned plugins: [sudo](https://github.com/xxh/xxh-plugin-prerun-sudo), [dotfiles](https://github.com/xxh/xxh-plugin-prerun-dotfiles), [docker](https://github.com/xxh/xxh-plugin-prerun-docker), [python](https://github.com/xxh/xxh-plugin-prerun-python), [xxh](https://github.com/xxh/xxh-plugin-prerun-xxh), [vim](https://github.com/xxh/xxh-plugin-prerun-vim), [mc](https://github.com/xxh/xxh-plugin-prerun-mc)
 
 ### Change plugin run order
 
