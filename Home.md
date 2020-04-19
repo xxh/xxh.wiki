@@ -104,11 +104,11 @@ hosts:
     +hhh: "~"                   # set /home/user as home directory
 
   "company-.*":               # for all hosts by regex pattern
-    +if:                        # don't asking about install
-    +s: xonsh-appimage          # use xonsh shell
-    +hh: /tmp/.xxh              # use special xxh home directory
-    +hhr:                       # remove host xxh home after disconnect
-    +I: xxh-plugin-prerun-mc    # midnight commander (mc) config as prerun xxh plugin
+    +if:                          # don't asking about install
+    +s: xonsh-appimage            # use xonsh shell
+    +hh: /tmp/.xxh                # use special xxh home directory
+    +hhr:                         # remove host xxh home after disconnect
+    +I: xxh-plugin-prerun-sudo    # midnight commander (mc) config as prerun xxh plugin
 ```
 The arguments will be automatically added when you run `xxh myhost` or `xxh company-server1`. 
 
