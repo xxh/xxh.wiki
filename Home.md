@@ -105,7 +105,7 @@ hosts:
 
   "company-.*":               # for all hosts by regex pattern
     +if:                          # don't asking about install
-    +s: xonsh-appimage            # use xonsh shell
+    +s: xonsh                     # use xonsh shell
     +hh: /tmp/.xxh                # use special xxh home directory
     +hhr:                         # remove host xxh home after disconnect
     +I: xxh-plugin-prerun-sudo    # midnight commander (mc) config as prerun xxh plugin
@@ -198,10 +198,10 @@ hosts:
 Clone the repos, modify and use `+RI` argument with `path` in xxh command:
 ```
 mkdir /tmp/xxh-dev && cd /tmp/xxh-dev
-git clone https://github.com/xxh/xxh-shell-bash-zero
+git clone https://github.com/xxh/xxh-shell-bash
 git clone https://github.com/xxh/xxh-plugin-bash-vim
 # Modify files in /tmp/xxh-dev and connect with reinstall from path before connect:
-xxh myhost +s bash-zero +RI xxh-shell-bash-zero+path+/tmp/xxh-dev/xxh-shell-bash-zero +RI xxh-plugin-bash-vim+path+/tmp/xxh-dev/xxh-plugin-bash-vim
+xxh myhost +s bash +RI xxh-shell-bash+path+/tmp/xxh-dev/xxh-shell-bash +RI xxh-plugin-bash-vim+path+/tmp/xxh-dev/xxh-plugin-bash-vim
 ```
 Don't forget about verbose mode: `+v` and `+vv` arguments.
 
