@@ -151,9 +151,9 @@ Finally when you don't need hermetization and you want to use xxh like ssh just 
 By this way you set the [XDG](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html) 
 directories to user home and any tools you use during ssh and xxh will have the same data, configs and cache. 
 
-The table shows the logic with the python packages location as example:
+The table shows an example:
 
-| xxh command | pip packages home | user home |
+| xxh command | packages home | user home |
 | ------- | ---------- | --------- |
 | `xxh myhost` | `/home/user/.xxh/.local` | `/home/user/.xxh` |
 | `xxh myhost +hhh '~'` | `/home/user/.xxh/.local` | `/home/user` | 
