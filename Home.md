@@ -153,11 +153,11 @@ directories to user home and any tools you use during ssh and xxh will have the 
 
 The table shows an example:
 
-| xxh command | XDG_CONFIG_HOME | User HOME |
+| xxh command | User HOME | XDG_CONFIG_HOME | 
 | ------- | ---------- | --------- |
-| `xxh myhost` | `/home/user/.xxh/.config` | `/home/user/.xxh` |
-| `xxh myhost +hhh '~'` | `/home/user/.xxh/.config` | `/home/user` | 
-| `xxh myhost +hhh '~' +hhx '~'` | `/home/user/.config` | `/home/user` |
+| `xxh myhost` | `/home/user/.xxh` | `/home/user/.xxh/.config` | 
+| `xxh myhost +hhh '~'` | `/home/user` | `/home/user/.xxh/.config` |
+| `xxh myhost +hhh '~' +hhx '~'` |`/home/user` | `/home/user/.config` | 
 
 
 ### Using sudo
