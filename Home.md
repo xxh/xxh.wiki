@@ -104,9 +104,9 @@ hosts:
     +hhh: "~"                   # set /home/user as home directory
 
   "company-.*":               # for all hosts by regex pattern
-    +if:                          # don't asking about install
     +s: xonsh                     # use xonsh shell
     +hh: /tmp/.xxh                # use special xxh home directory
+    +if:                          # force install xxh every time
     +hhr:                         # remove host xxh home after disconnect
     +I: xxh-plugin-prerun-sudo    # midnight commander (mc) config as prerun xxh plugin
 ```
