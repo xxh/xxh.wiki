@@ -63,7 +63,7 @@ When you run `xxh myhost +s zsh`:
 Plugin for xxh is the set of scripts which will be run on the host when you go using xxh. It could be tools, shell settings, aliases, environment variables, frameworks, extensions, color themes and everything you need.
 
 There are shell and prerun plugins:
-* The prerun plugins are to enrich functionality of xxh session regardless the shell you use. Pinned prerun plugins: [sudo](https://github.com/xxh/xxh-plugin-prerun-sudo), [dotfiles](https://github.com/xxh/xxh-plugin-prerun-dotfiles), [docker](https://github.com/xxh/xxh-plugin-prerun-docker), [python](https://github.com/xxh/xxh-plugin-prerun-python), [xxh](https://github.com/xxh/xxh-plugin-prerun-xxh), [vim](https://github.com/xxh/xxh-plugin-prerun-vim). 
+* The prerun plugins are to enrich functionality of xxh session regardless the shell you use. Pinned prerun plugins: [core](https://github.com/xxh/xxh-plugin-prerun-core) (xxh-sudo, xxh-screen), [dotfiles](https://github.com/xxh/xxh-plugin-prerun-dotfiles), [docker](https://github.com/xxh/xxh-plugin-prerun-docker), [python](https://github.com/xxh/xxh-plugin-prerun-python), [xxh](https://github.com/xxh/xxh-plugin-prerun-xxh), [vim](https://github.com/xxh/xxh-plugin-prerun-vim). 
 * The shell plugins are to enrich certain xxh shell functionality. For example [xxh-plugin-zsh-ohmyzsh](https://github.com/xxh/xxh-plugin-zsh-ohmyzsh) adds Oh My Zsh to [xxh-shell-zsh](https://github.com/xxh/xxh-shell-zsh).
 
 You can search xxh plugin [on Github](https://github.com/search?q=xxh%2Fxxh-plugin&type=Repositories). Feel free to fork it.
@@ -108,7 +108,7 @@ hosts:
     +hh: /tmp/.xxh                # use special xxh home directory
     +if:                          # force install xxh every time
     +hhr:                         # remove host xxh home after disconnect
-    +I: xxh-plugin-prerun-sudo    # midnight commander (mc) config as prerun xxh plugin
+    +I: xxh-plugin-prerun-core    # midnight commander (mc) config as prerun xxh plugin
 ```
 The arguments will be automatically added when you run `xxh myhost` or `xxh company-server1`. 
 
@@ -161,7 +161,7 @@ The table shows an example:
 
 
 ### Using sudo
-The easiest way to run sudo with xxh environment is to install [xxh-plugin-prerun-sudo](https://github.com/xxh/xxh-plugin-prerun-sudo) and run `xxh-sudo`.
+The easiest way to run sudo with xxh environment is to install [xxh-plugin-prerun-core](https://github.com/xxh/xxh-plugin-prerun-core) and run `xxh-sudo`.
 
 If you need more environment variables than xxh sudo has or you need different add it to xxh sudo or write sudo command manually:
 ```bash
@@ -208,7 +208,7 @@ Don't forget about verbose mode: `+v` and `+vv` arguments.
 If you haven't the host where you can test use [xxh-dev docker containers](https://github.com/xxh/xxh-dev).
 
 ### Prerun plugins
-Prerun plugin is a `prerun.sh` bash script. It could be created as separate `xxh-plugin-prerun-<plugin>` or be a part of `xxh-plugin-<shell>-<plugin>`. Prerun plugin script will be load on entrypoint stage before shell running. To understand how it works try to review the pinned plugins: [sudo](https://github.com/xxh/xxh-plugin-prerun-sudo), [dotfiles](https://github.com/xxh/xxh-plugin-prerun-dotfiles), [docker](https://github.com/xxh/xxh-plugin-prerun-docker), [python](https://github.com/xxh/xxh-plugin-prerun-python), [xxh](https://github.com/xxh/xxh-plugin-prerun-xxh), [vim](https://github.com/xxh/xxh-plugin-prerun-vim).
+Prerun plugin is a `prerun.sh` bash script. It could be created as separate `xxh-plugin-prerun-<plugin>` or be a part of `xxh-plugin-<shell>-<plugin>`. Prerun plugin script will be load on entrypoint stage before shell running. To understand how it works try to review the pinned plugins: [core](https://github.com/xxh/xxh-plugin-prerun-core) (xxh-sudo, xxh-screen), [dotfiles](https://github.com/xxh/xxh-plugin-prerun-dotfiles), [docker](https://github.com/xxh/xxh-plugin-prerun-docker), [python](https://github.com/xxh/xxh-plugin-prerun-python), [xxh](https://github.com/xxh/xxh-plugin-prerun-xxh), [vim](https://github.com/xxh/xxh-plugin-prerun-vim).
 
 ### Change plugin run order
 
