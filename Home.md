@@ -23,6 +23,11 @@
 
 
 ## Welcome to xxh family
+
+### Pronounce
+
+Pronounce of xxh is `[ˈeks ˈeks aitch]`.
+
 ### The ideas behind xxh
 You stuffed command shell with aliases, tools and colors but you lose it all when using ssh. The mission of xxh is to bring your favorite shell wherever you go through the ssh without root access and system installations.
 
