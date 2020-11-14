@@ -46,7 +46,7 @@ home is `.xxh` directory and you can [choose the hermetic level of your xxh sess
 xxh releases or any third party. Currently supported five shells and the count could be grow by community.
 
 **Do more**. The xxh packages are not only about shells. Any type of tool or code could be behind entrypoint. 
-If you want to play Super Mario on the remote host just put it as entrypoint.
+If you want to run [browsh](https://github.com/browsh-org/browsh) on the remote host just put it as entrypoint.
 
 ### How it works
 #### Simple answer
